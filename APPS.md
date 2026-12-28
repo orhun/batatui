@@ -25,6 +25,7 @@ with a widget. For example, `./batatui table` opens the grocery list and
 | [async-github](src/apps/app_github.blood) | Scroll recent Ratatui pull requests with `j`/`k` while the terminal stays responsive. |
 | [calendar-explorer](src/apps/app_widgets.blood) | Arrows move by day or week, `n`/`p` changes month and `s` cycles six styles. |
 | [chart](src/apps/app_chart.blood) | Watch the moving signals and payload charts. |
+| [kaiusage](https://github.com/Ebbwater/k-ai-usage) | Browse spend pulse, quota runways, model routes and agent economics for an `aiusage` tracker. `P` cycles period, `C` chart metric, `S` model sort, `R` refreshes live over SSH. Demo: [kaiusage.gif](examples/kaiusage.gif) |
 | [gauge](src/apps/app_widgets.blood) | Press Enter or Space to compare four progress indicators. |
 | [inline](src/apps/app_table.blood) | Watch four simulated downloads at once. Completed entries move into terminal scrollback. |
 | [scrollbar](src/apps/app_widgets.blood) | Use the arrow keys to scroll vertically and horizontally. |
