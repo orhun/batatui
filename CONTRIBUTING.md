@@ -16,7 +16,7 @@ Run commands from the repository root. All sources share the `batatui` namespace
 
 ## Run the examples
 
-Tested with [Blood](https://github.com/anomalyco/blood) 0.0.19 on Linux.
+Tested with [Blood](https://github.com/anomalyco/blood) 0.0.25 on Linux.
 Use a UTF-8 terminal with a font that supports box drawing, Braille, block
 elements and emoji. Only the interactive GitHub app needs `curl`.
 

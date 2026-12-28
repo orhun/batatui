@@ -11,7 +11,7 @@ A [Blood](https://github.com/anomalyco/blood) library for cooking up terminal us
 
 ## Try it
 
-Run from the project root with Blood 0.0.19 and a UTF-8 terminal.
+Run from the project root with Blood 0.0.25 and a UTF-8 terminal.
 
 ```sh
 blood run             # 17 widget examples
