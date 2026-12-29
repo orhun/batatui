@@ -1,4 +1,4 @@
-# From the repository root, run blood build && vhs examples/vhs/demo.tape
+# From the repository root, run blood build batatui.main -o batatui && vhs examples/vhs/demo.tape
 Output "examples/demo.gif"
 Set Shell "bash"
 Set Theme {"background":"#14090e","foreground":"#ffeee2","cursor":"#ff6375"}

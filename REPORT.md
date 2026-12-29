@@ -64,7 +64,7 @@ The [Blood backend](src/backend.blood) copies the whole frame into its screen. [
 
 ### Does generating fewer sparkline values help?
 
-The [Rust sparkline example](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/ratatui-widgets/examples/sparkline.rs) repeats a ten-element pattern once per column. [Batatui](src/examples.blood) produces one bar per column. At 120 columns, Rust constructs 1,200 values for 120 visible bars. [Sparkline::data](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/ratatui-widgets/src/sparkline.rs) converts the entire input before rendering.
+The [Rust sparkline example](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/ratatui-widgets/examples/sparkline.rs) repeats a ten-element pattern once per column. [Batatui](gallery/src/examples.blood) produces one bar per column. At 120 columns, Rust constructs 1,200 values for 120 visible bars. [Sparkline::data](https://github.com/ratatui/ratatui/blob/ratatui-v0.30.2/ratatui-widgets/src/sparkline.rs) converts the entire input before rendering.
 
 I changed one expression in a second copy of the Rust example, compiled into the same release binary.
 

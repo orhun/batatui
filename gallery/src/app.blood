@@ -1,0 +1,72 @@
+namespace batatui
+
+priv fn examples() -> Vec<str> {
+    ["barchart","barchart-grouped","block","calendar","canvas","chart","collapsed-borders",
+        "gauge","line-gauge","list","logo","paragraph","scrollbar","shadow","sparkline","table","tabs"]
+}
+pub struct App {
+    pub name: str
+    pub apps: bool = false
+    pub program: Program = Program {}
+    pub index: u64 = 0
+    pub list_offset: u64 = 0
+    pub launch_separately: bool = false
+    pub from_gallery: bool = false
+    pub n: u64 = 0
+    pub m: u64 = 0
+    pub paused: bool = false
+    pub offset: u64 = 0
+}
+priv fn heading(mut b: Buffer, title: str, hint: str) {
+    if b.area.h > 1 { heading_at(mut b,title,hint) }
+}
+priv fn heading_at(mut b: Buffer, title: str, hint: str) {
+    let l = rich([span(title,mods(BOLD)),plain(hint)])
+    l.alignment = .Some(.Center)
+    let top = b.area.row(0)
+    l.render(top,mut b)
+}
+priv fn body(mut b: Buffer, title: str) -> Rect {
+    heading(mut b,title," (Press 'q' to quit)")
+    let r = b.area
+    rect(r.x,r.y+2,r.w,sub(r.h,2))
+}
+pub fn App.render(mut app: App, mut b: Buffer, today: std.time.Date) {
+    if b.area.empty() { return }
+    match app.name {
+        "gauge" => example_gauge(mut b)
+        "line-gauge" => example_line_gauge(mut b,app.n)
+        "sparkline" => example_sparkline(mut b,app.n)
+        "table" => example_table(mut app,mut b)
+        "list" => example_list(mut app,mut b)
+        "scrollbar" => example_scrollbar(mut b,app.n,app.m)
+        "tabs" => example_tabs(mut b,app.n%3)
+        "calendar" => example_calendar(mut b,today)
+        "barchart" | "barchart-grouped" => example_bars(mut b,app.name == "barchart-grouped")
+        "canvas" => example_canvas(mut b)
+        "chart" => example_chart(mut b)
+        "block" => example_block(mut b)
+        "collapsed-borders" => example_collapsed(mut b,app.n%4)
+        "paragraph" => example_paragraph(mut b)
+        "shadow" => example_shadow(mut b)
+        "logo" => example_logo(mut b,app.n == 1)
+        _ => {}
+    }
+}
+priv fn update(mut app: App, key: str, w: u64) -> bool {
+    if key == "q" || key == "\x1b" || key == "\x03" || key == "\x04" { return false }
+    match app.name {
+        "line-gauge" => {
+            if key == " " { app.paused = !app.paused }
+            if key == "r" { app.n = 0; app.paused = true }
+            if !app.paused { app.n = min(w,app.n+1) }
+        }
+        "sparkline" => { if !key.is_empty() { return false }; app.n += 1 }
+        "list" | "table" | "scrollbar" | "tabs" => navigate(mut app,key)
+        "collapsed-borders" => {
+            app.n = match key { "\x1b[A" => 0, "\x1b[D" => 1, "\x1b[C" => 2, "\x1b[B" => 3, _ => app.n }
+        }
+        _ => { if !key.is_empty() { return false } }
+    }
+    true
+}

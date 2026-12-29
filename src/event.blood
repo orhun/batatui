@@ -140,7 +140,7 @@ pub fn run_app<A: Application + ?Discard>(mut app: A, opts: Options) needs { std
                 for message in app.take_history() {
                     let up = sub(min(height,screen.h),1)
                     let row = Buffer.new(rect(0,0,screen.w,1))
-                    put(mut row,rect(0,0,screen.w,1),message)
+                    let _ = row.write(rect(0,0,screen.w,1),message,Style {})
                     let back = if up == 0 { "" } else { "\x1b[${up}A" }
                     let rendered = row.plain()
                     std.sys.Stdio.write_out("\x1b[u\r${rendered[0..sub(rendered.len(),1)].clone()}${repeat("\r\n",up+1)}$back\r\x1b[s")?

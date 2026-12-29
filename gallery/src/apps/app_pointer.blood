@@ -64,7 +64,6 @@ pub fn Program.pointer_key(mut p: Program,key: str) {
         }
     }
 }
-priv fn rgb(v: u64) -> Color { .Rgb((v/65536%256).to_u8(),(v/256%256).to_u8(),(v%256).to_u8()) }
 
 pub struct Button {
     pub label: str

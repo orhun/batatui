@@ -71,6 +71,11 @@ pub fn BatatuiMascot.render(m: BatatuiMascot, area: Rect, mut b: Buffer) {
         }
     }
 }
+pub fn logo(small: bool) -> Text {
+    if small {
+        text("█▀▀▄ ▄▀▀▄ ▀█▀ ▄▀▀▄ ▀█▀ █  █ █\n█▀▀▄ █▀▀█  █  █▀▀█  █  █  █ █\n▀▀▀  ▀  ▀  ▀  ▀  ▀  ▀  ▀▀▀▀ ▀")
+    } else { text("▄▀▄▗▖▗▖▄▀▄\n▀ ▀▜██▛▀ ▀  BATATUI") }
+}
 @derive(Copy)
 pub struct BatatuiLogo { pub small: bool = false }
 pub fn BatatuiLogo.render(widget: BatatuiLogo, area: Rect, mut b: Buffer) {

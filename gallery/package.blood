@@ -1,0 +1,8 @@
+Package {
+    name: "batatui-gallery"
+    version: "0.1.1"
+    src: "src"
+    entry: "batatui.main"
+    ffi: Ffi {}
+    deps: [Dep { name: "batatui", allow_ffi: true }]
+}

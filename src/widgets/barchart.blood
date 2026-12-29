@@ -121,28 +121,6 @@ priv fn revenue() -> Vec<BarGroup> {
     }
     groups
 }
-priv fn example_bars(mut b: Buffer, grouped: bool) {
-    let area = body(mut b,if grouped { "BarChart Widget (Grouped)" } else { "BarChart Widget" })
-    let first = if grouped { Constraint.Fill(1) } else { Constraint.Length(28) }
-    let a = split(area,.Horizontal,[first,.Fill(1)],1)
-    let chart = BarChart { bar_width: 6 }
-    if grouped {
-        chart.groups = revenue()
-        chart.bar_gap = 0
-        chart.group_gap = 2
-    } else {
-        chart.groups.push(BarGroup { bars: [
-            Bar { label: "Red", value: 30, style: fg(.Red) },
-            Bar { label: "Blue", value: 20, style: fg(.Blue) },
-            Bar { label: "Green", value: 15, style: fg(.Green) },
-            Bar { label: "Yellow", value: 10, style: fg(.Yellow) }
-        ] })
-    }
-    chart.render(a[0],mut b)
-    chart.direction = .Horizontal
-    chart.bar_width = if grouped { 1 } else { 3 }
-    chart.render(a[1],mut b)
-}
 test "grouped charts fit only complete bars" {
     let a = rect(0,0,5,3)
     let b = Buffer.new(a)

@@ -1,14 +1,14 @@
 # Batatui apps
 
-Run `blood run -- apps` from the project directory. Press ↑ or ↓ to select
+Run `blood run batatui.main -- apps` from the project directory (or `blood run -- apps` from `gallery/`). Press ↑ or ↓ to select
 an app and Enter to open it. Tab switches between apps and widgets.
 Press `q` or Escape to go back. In a text field, Escape leaves editing mode
 or cancels the form.
 
 ```sh
-blood run -- app demo2
-blood run -- app table
-blood build
+blood run batatui.main -- app demo2
+blood run batatui.main -- app table
+blood build batatui.main -o batatui
 ./batatui app volatility-surface
 ```
 
@@ -20,53 +20,53 @@ with a widget. For example, `./batatui table` opens the grocery list and
 
 | App | What to try |
 | --- | --- |
-| [demo](src/apps/demo.blood) | ←/→ changes tabs. ↑/↓ selects a task. `t` toggles the chart. |
-| [demo2](src/apps/demo2.blood) | Use ←/→ or Tab to visit the Count’s blood pudding recipe, inbox, route to Bran Castle and Halloween forecast. ↑/↓ selects a row, makes the bat blink or changes the chance of bats. `d` starts the melting effect. Use at least 81×18. |
-| [async-github](src/apps/app_github.blood) | Scroll recent Ratatui pull requests with `j`/`k` while the terminal stays responsive. |
-| [calendar-explorer](src/apps/app_widgets.blood) | Arrows move by day or week, `n`/`p` changes month and `s` cycles six styles. |
-| [chart](src/apps/app_chart.blood) | Watch the moving signals and payload charts. |
-| [gauge](src/apps/app_widgets.blood) | Press Enter or Space to compare four progress indicators. |
-| [inline](src/apps/app_table.blood) | Watch four simulated downloads at once. Completed entries move into terminal scrollback. |
-| [scrollbar](src/apps/app_widgets.blood) | Use the arrow keys to scroll vertically and horizontally. |
-| [table](src/apps/app_table.blood) | Arrows select rows and columns. Shift+←/→ or `H`/`L` changes the palette. |
-| [volatility-surface](src/apps/surface.blood) | Arrows rotate, `z`/`x` zooms, `p` cycles palettes, Space pauses and Ctrl-R resets time. |
-| [weather](src/apps/apps.blood) | View a day of sample temperatures as colored bars. |
+| [demo](gallery/src/apps/demo.blood) | ←/→ changes tabs. ↑/↓ selects a task. `t` toggles the chart. |
+| [demo2](gallery/src/apps/demo2.blood) | Use ←/→ or Tab to visit the Count’s blood pudding recipe, inbox, route to Bran Castle and Halloween forecast. ↑/↓ selects a row, makes the bat blink or changes the chance of bats. `d` starts the melting effect. Use at least 81×18. |
+| [async-github](gallery/src/apps/app_github.blood) | Scroll recent Ratatui pull requests with `j`/`k` while the terminal stays responsive. |
+| [calendar-explorer](gallery/src/apps/app_widgets.blood) | Arrows move by day or week, `n`/`p` changes month and `s` cycles six styles. |
+| [chart](gallery/src/apps/app_chart.blood) | Watch the moving signals and payload charts. |
+| [gauge](gallery/src/apps/app_widgets.blood) | Press Enter or Space to compare four progress indicators. |
+| [inline](gallery/src/apps/app_table.blood) | Watch four simulated downloads at once. Completed entries move into terminal scrollback. |
+| [scrollbar](gallery/src/apps/app_widgets.blood) | Use the arrow keys to scroll vertically and horizontally. |
+| [table](gallery/src/apps/app_table.blood) | Arrows select rows and columns. Shift+←/→ or `H`/`L` changes the palette. |
+| [volatility-surface](gallery/src/apps/surface.blood) | Arrows rotate, `z`/`x` zooms, `p` cycles palettes, Space pauses and Ctrl-R resets time. |
+| [weather](gallery/src/apps/apps.blood) | View a day of sample temperatures as colored bars. |
 
 ## Input and custom widgets
 
 | App | What to try |
 | --- | --- |
-| [advanced-widget-impl](src/apps/apps.blood) | Watch the elapsed time and resize the terminal to move the green square. |
-| [canvas](src/apps/app_pointer.blood) | Drag in the drawing panel, press Enter to change the marker and use arrows to move the map label. |
-| [custom-widget](src/apps/app_pointer.blood) | Click a button or use ←/→ and Space. |
-| [input-form](src/apps/app_input.blood) | Tab between fields. Type an age or adjust it with ↑/↓. Run directly to print the submitted JSON after Enter. |
-| [mouse-drawing](src/apps/app_pointer.blood) | Click and drag to draw. Space changes the ink. |
-| [popup](src/apps/apps.blood) | Press `p` to open and close the overlay. |
-| [todo-list](src/apps/app_input.blood) | ↑/↓ selects, Enter toggles completion and ← clears the selection. `g`/`G` jumps to either end. |
-| [user-input](src/apps/app_input.blood) | Press `e` to edit, type or paste, move with ←/→, then press Enter to save a message. Escape returns to normal mode. |
-| [widget-ref-container](src/apps/apps.blood) | Inspect two bordered child widgets sharing a vertical layout. |
+| [advanced-widget-impl](gallery/src/apps/apps.blood) | Watch the elapsed time and resize the terminal to move the green square. |
+| [canvas](gallery/src/apps/app_pointer.blood) | Drag in the drawing panel, press Enter to change the marker and use arrows to move the map label. |
+| [custom-widget](gallery/src/apps/app_pointer.blood) | Click a button or use ←/→ and Space. |
+| [input-form](gallery/src/apps/app_input.blood) | Tab between fields. Type an age or adjust it with ↑/↓. Run directly to print the submitted JSON after Enter. |
+| [mouse-drawing](gallery/src/apps/app_pointer.blood) | Click and drag to draw. Space changes the ink. |
+| [popup](gallery/src/apps/apps.blood) | Press `p` to open and close the overlay. |
+| [todo-list](gallery/src/apps/app_input.blood) | ↑/↓ selects, Enter toggles completion and ← clears the selection. `g`/`G` jumps to either end. |
+| [user-input](gallery/src/apps/app_input.blood) | Press `e` to edit, type or paste, move with ←/→, then press Enter to save a message. Escape returns to normal mode. |
+| [widget-ref-container](gallery/src/apps/apps.blood) | Inspect two bordered child widgets sharing a vertical layout. |
 
 ## Layout and styling
 
 | App | What to try |
 | --- | --- |
-| [constraint-explorer](src/apps/app_layout.blood) | ←/→ selects a constraint, ↑/↓ edits it and `1`–`6` changes its type. `a` adds, `x` deletes and `+`/`-` adjusts spacing or overlap. |
-| [constraints](src/apps/app_layout.blood) | ←/→ changes the constraint group. Scroll with ↑/↓ or jump with Home/End. |
-| [flex](src/apps/app_layout.blood) | Browse seven flex modes with ←/→. Scroll with ↑/↓ and adjust spacing with `+`/`-`. |
-| [color-explorer](src/apps/app_colors.blood) | Compare named foregrounds, backgrounds and indexed colors. |
-| [colors-rgb](src/apps/app_colors.blood) | Watch the scrolling OKHSV spectrum in a true-color terminal. |
-| [modifiers](src/apps/apps.blood) | Compare combinations of text attributes in your terminal. |
-| [release-header](src/apps/apps.blood) | View the release artwork in its original 68×16 viewport. |
+| [constraint-explorer](gallery/src/apps/app_layout.blood) | ←/→ selects a constraint, ↑/↓ edits it and `1`–`6` changes its type. `a` adds, `x` deletes and `+`/`-` adjusts spacing or overlap. |
+| [constraints](gallery/src/apps/app_layout.blood) | ←/→ changes the constraint group. Scroll with ↑/↓ or jump with Home/End. |
+| [flex](gallery/src/apps/app_layout.blood) | Browse seven flex modes with ←/→. Scroll with ↑/↓ and adjust spacing with `+`/`-`. |
+| [color-explorer](gallery/src/apps/app_colors.blood) | Compare named foregrounds, backgrounds and indexed colors. |
+| [colors-rgb](gallery/src/apps/app_colors.blood) | Watch the scrolling OKHSV spectrum in a true-color terminal. |
+| [modifiers](gallery/src/apps/apps.blood) | Compare combinations of text attributes in your terminal. |
+| [release-header](gallery/src/apps/apps.blood) | View the release artwork in its original 68×16 viewport. |
 
 ## Terminal basics
 
 | App | What to try |
 | --- | --- |
-| [hello-world](src/apps/apps.blood) | Press `q` to close the greeting. |
-| [hyperlink](src/apps/apps.blood) | Inspect the `https://example.com` link in an OSC 8 capable terminal. |
-| [minimal](src/apps/apps.blood) | Press any key to leave the minimal greeting. |
-| [panic](src/apps/apps.blood) | In standalone mode, `e` reports an error, `p` simulates a panic and `h` disables the simulated hook. Both failure paths restore the terminal and exit with status 1. |
-| [tracing](src/apps/apps.blood) | Press keys or resize to inspect recent events. A standalone run writes `tracing.log` in the working directory on exit, replacing any previous file. |
+| [hello-world](gallery/src/apps/apps.blood) | Press `q` to close the greeting. |
+| [hyperlink](gallery/src/apps/apps.blood) | Inspect the `https://example.com` link in an OSC 8 capable terminal. |
+| [minimal](gallery/src/apps/apps.blood) | Press any key to leave the minimal greeting. |
+| [panic](gallery/src/apps/apps.blood) | In standalone mode, `e` reports an error, `p` simulates a panic and `h` disables the simulated hook. Both failure paths restore the terminal and exit with status 1. |
+| [tracing](gallery/src/apps/apps.blood) | Press keys or resize to inspect recent events. A standalone run writes `tracing.log` in the working directory on exit, replacing any previous file. |
 
 ## Reproduce a frame
 
