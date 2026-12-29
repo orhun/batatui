@@ -2,15 +2,20 @@
 
 ## Source layout
 
-[The package manifest](package.blood) points Blood at [src/](src).
-Run commands from the repository root. All sources share the `batatui` namespace.
+[The workspace manifest](workspace.blood) groups the root `batatui` library
+([package.blood](package.blood), [src/](src)) and the interactive gallery
+([gallery/package.blood](gallery/package.blood), [gallery/src/](gallery/src)).
+Run commands from the repository root. Keeping the library at the root lets
+external projects fetch `batatui` as a `.Git` dependency without pulling in
+`std.sys.Host` wiring or process-launching demos.
 
 | Directory | Contents |
 | --- | --- |
-| [src/](src) | Core types, layout, terminal, gallery and widget examples |
-| [src/widgets/](src/widgets) | Widgets, selection state and drawing symbols |
-| [src/apps/](src/apps) | Interactive apps and their sample data |
+| [src/](src) | Library core types, layout, terminal, backends, events and theme-free widgets |
+| [src/widgets/](src/widgets) | Widgets, selection state, mascot/logo and drawing symbols |
 | [src/data/](src/data) | Generated pixel tables and world coordinates |
+| [gallery/src/](gallery/src) | CLI entry point, gallery browser, widget examples and app theme |
+| [gallery/src/apps/](gallery/src/apps) | Interactive apps and their sample data |
 | [examples/vhs/](examples/vhs) | Recording scripts |
 | [tools/](tools) | Test drivers and data generators |
 
@@ -22,21 +27,23 @@ elements and emoji. Only the interactive GitHub app needs `curl`.
 
 ```sh
 cd ~/batatui
-blood run
+blood run batatui.main
 ```
 
+You can also run `blood run` directly inside `gallery/`.
+
 Press Tab to switch between widgets and apps, or start in the [apps gallery](APPS.md)
-with `blood run -- apps`. Use ↑ and ↓ or `k` and `j` to select an example.
+with `blood run batatui.main -- apps`. Use ↑ and ↓ or `k` and `j` to select an example.
 Press Enter or → to open it.
 Press Escape or `q` to go back, then again to quit. In an editor, press
 Escape to leave the field first. To launch a single example, pass its name after `--`.
 
 ```sh
-blood run -- app demo2
-blood run -- app table
-blood run -- table
-blood run -- logo small
-blood build
+blood run batatui.main -- app demo2
+blood run batatui.main -- app table
+blood run batatui.main -- table
+blood run batatui.main -- logo small
+blood build batatui.main -o batatui
 ./batatui chart
 ```
 
@@ -81,10 +88,37 @@ With no TTY, a named example defaults to plain output.
 
 ## Use it in your own Blood package
 
-Put this package and your application in the same Blood workspace. For
-example, a workspace with sibling directories `app/` and `batatui/`
-can use the following files. The dependency declares `allow_ffi` for the
-standard library's POSIX terminal polling calls.
+Add `batatui` as a `.Git` dependency in your `package.blood` (pin a tag or
+commit revision), or place both packages in the same Blood workspace.
+The dependency declares `allow_ffi: true` because `src/event.blood` calls
+`std.os.term_poll` via `std.os.Libc`, and grants `[.Clock, .Stdio, .Tty]` for
+terminal event loops.
+
+`package.blood` (fetched `.Git` dependency)
+
+```blood
+Package {
+    name: "app"
+    entry: "app.main"
+    deps: [
+        Dep {
+            name: "batatui"
+            source: .Git { url: "https://github.com/orhun/batatui", branch: "main" }
+            caps: [.Clock, .Stdio, .Tty]
+            allow_ffi: true
+        }
+    ]
+}
+```
+
+Then lock and run:
+
+```sh
+blood pkg lock
+blood run app.main
+```
+
+Alternatively, for a local workspace with sibling directories `app/` and `batatui/`:
 
 `workspace.blood`
 
@@ -119,7 +153,8 @@ pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
 ```
 
 Run `blood run app.main` from the workspace root. The external package test
-in [tools/consumer_test.sh](tools/consumer_test.sh) exercises this API.
+in [tools/consumer_test.sh](tools/consumer_test.sh) exercises both a local
+workspace consumer and a standalone fetched `.Git` consumer.
 
 ```text
 ┌Test─────────┐
@@ -146,7 +181,7 @@ in [tools/consumer_test.sh](tools/consumer_test.sh) exercises this API.
   inline and fixed viewports. `Terminal.draw` accepts a custom `Backend`.
   `TestBackend` retains a screen, cursor and scrollback for assertions.
 - For an interactive application, implement [Application](src/event.blood) and
-  call `run_app`. The [gallery](src/gallery.blood) shows how to handle keys, resize
+  call `run_app`. The [gallery](gallery/src/gallery.blood) shows how to handle keys, resize
   and ticks. `Options` also enables mouse, focus and bracketed paste events.
 
 ## Record the demos
@@ -157,7 +192,7 @@ DejaVu Sans Mono. Run from the repository root so the tape can launch the
 compiled binary without capturing a build.
 
 ```sh
-blood build
+blood build batatui.main -o batatui
 vhs validate 'examples/vhs/*.tape'
 vhs examples/vhs/demo2.tape
 ```
@@ -172,14 +207,13 @@ social preview and the melting animation. These extra outputs stay local in
 
 ## Theme and artwork
 
-[theme.blood](src/theme.blood) defines the application palette. Widgets used by
+[theme.blood](gallery/src/theme.blood) defines the application palette. Widgets used by
 library consumers inherit their caller's colors. Keep named colors, RGB
 swatches and data palettes accurate when changing app styling.
 
-[mascot.blood](src/widgets/mascot.blood) mirrors the left half of a 32×32 pixel bat.
-Each terminal cell holds two vertical pixels. The two logo sizes live in
-[examples.blood](src/examples.blood) and the large melting wordmark lives in
-[demo2_data.blood](src/apps/demo2_data.blood).
+[mascot.blood](src/widgets/mascot.blood) mirrors the left half of a 32×32 pixel bat
+and defines the two logo sizes. Each terminal cell holds two vertical pixels.
+The large melting wordmark lives in [demo2_data.blood](gallery/src/apps/demo2_data.blood).
 
 ## Verify the port
 
@@ -188,7 +222,7 @@ The first three commands only need Blood. The terminal and consumer tests also u
 ```sh
 blood check
 blood test
-blood build
+blood build batatui.main -o batatui
 python3 tools/terminal_test.py
 python3 tools/apps_test.py
 sh tools/consumer_test.sh

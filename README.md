@@ -14,16 +14,18 @@ A [Blood](https://github.com/anomalyco/blood) library for cooking up terminal us
 Run from the project root with Blood 0.0.19 and a UTF-8 terminal.
 
 ```sh
-blood run             # 17 widget examples
-blood run -- apps     # 32 apps
-blood run -- app demo2
+blood run batatui.main             # 17 widget examples
+blood run batatui.main -- apps     # 32 apps
+blood run batatui.main -- app demo2
 ```
+
+(Or run `blood run` directly from the `gallery/` directory.)
 
 **Tab** switches galleries, **↑/↓** selects, **Enter** opens and **Esc** goes back.
 
 ## More demos
 
-Run any example with `blood run -- app <name>`. Each name links to its [VHS tape](examples/vhs).
+Run any example with `blood run batatui.main -- app <name>`. Each name links to its [VHS tape](examples/vhs).
 
 |                                                                    Dashboards and charts                                                                    |                                                                     Interactive widgets                                                                     |
 | :---------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------: |

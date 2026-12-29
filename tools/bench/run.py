@@ -67,14 +67,23 @@ def prepare(work, repo):
     (rust / "src/examples.rs").write_text(examples(upstream))
     blood = work / "blood"
     (blood / "app").mkdir(parents=True)
-    (blood / "workspace.blood").write_text('Workspace { members: ["app","batatui"] }\n')
+    (blood / "workspace.blood").write_text('Workspace { members: ["app","batatui","gallery"] }\n')
     (blood / "app/package.blood").write_text(
         'Package { name: "app", ffi: Ffi {}, entry: "app.main", '
-        'deps: [Dep { name: "batatui", allow_ffi: true }] }\n'
+        'deps: [Dep { name: "batatui", allow_ffi: true }, Dep { name: "batatui-gallery", allow_ffi: true }] }\n'
     )
     shutil.copy(HERE / "main.blood", blood / "app")
     shutil.copytree(ROOT / "src", blood / "batatui/src")
     shutil.copy(ROOT / "package.blood", blood / "batatui")
+    shutil.copytree(
+        ROOT / "gallery/src",
+        blood / "gallery/src",
+        ignore=shutil.ignore_patterns("main.blood"),
+    )
+    (blood / "gallery/package.blood").write_text(
+        'Package { name: "batatui-gallery", src: "src", ffi: Ffi {}, '
+        'deps: [Dep { name: "batatui", allow_ffi: true }] }\n'
+    )
 
 
 def build(work, profile):

@@ -65,11 +65,6 @@ priv fn example_shadow(mut b: Buffer) {
         Block { title: names[i].clone(), style: s, shadow: .Some(move sh) }.render(popup,mut b)
     }
 }
-pub fn logo(small: bool) -> Text {
-    if small {
-        text("█▀▀▄ ▄▀▀▄ ▀█▀ ▄▀▀▄ ▀█▀ █  █ █\n█▀▀▄ █▀▀█  █  █▀▀█  █  █  █ █\n▀▀▀  ▀  ▀  ▀  ▀  ▀  ▀  ▀▀▀▀ ▀")
-    } else { text("▄▀▄▗▖▗▖▄▀▄\n▀ ▀▜██▛▀ ▀  BATATUI") }
-}
 priv fn example_logo(mut b: Buffer, small: bool) {
     let r = b.area
     let _ = b.write(r.row(0),"Powered by",Style {})
@@ -114,4 +109,91 @@ priv fn example_sparkline(mut b: Buffer, count: u64) {
     }
     bars.render(rows[1],mut b)
     wave.render(rows[2],mut b)
+}
+priv fn example_calendar(mut b: Buffer, today: std.time.Date) {
+    let a = body(mut b,"Calendar Widget")
+    let cols = split(a,.Horizontal,[.Percentage(50),.Percentage(50)],1)
+    let store = CalendarEventStore {}
+    store.add(today,Style { fg: .Red, add: BOLD })
+    let left = Block { borders: 0, padding: Padding { top: 2 } }.inner(cols[0])
+    Monthly { date: today, events: store.clone(), month_header: .Some(mods(BOLD)),
+        weekdays: .Some(mods(ITALIC)) }.render(left,mut b)
+    let date = std.time.date(2007,6,29) ?? today
+    store.add(date,Style { fg: .Blue, add: ITALIC })
+    Monthly { date, events: store, month_header: .Some(mods(BOLD)), surrounding: .Some(mods(DIM)),
+        weekdays: .Some(Style { fg: .Green, add: BOLD }), style: Style { add: BOLD, bg: .Rgb(50,50,50) }
+    }.render(cols[1],mut b)
+}
+@derive(Copy)
+priv struct MapExample {}
+impl Shape for MapExample {
+    fn paint_shape(shape: Self, mut c: Canvas, mut b: Buffer) {
+        c.draw(WorldMap { high: true },mut b)
+        c.layer(mut b)
+        c.draw(Segment { from: point(0.0,10.0), to: point(10.0,10.0), color: .Blue },mut b)
+        c.draw(Rectangle { origin: point(10.0,20.0), w: 10.0, h: 10.0, color: .Green },mut b)
+        c.draw(Points { color: .Red, points: [point(2.3522,48.8566),point(-122.3321,47.6062),
+            point(-79.3837,43.6511),point(32.8597,39.9334)] },mut b)
+    }
+}
+priv fn example_canvas(mut b: Buffer) {
+    let a = body(mut b,"Canvas Widget")
+    let bounds = Bounds { left: -180.0, right: 180.0, bottom: -90.0, top: 90.0 }
+    CanvasWidget { bounds, shape: MapExample {} }.draw(a,mut b)
+}
+priv fn example_revenue() -> Vec<BarGroup> {
+    let periods = ["Jan","Feb","Mar","Apr"]
+    let labels = ["BITE","TART","BAKE"]
+    let colors: Vec<Color> = [.Blue,.White,.LightRed]
+    let values: Vec<u64> = [8500,6500,7000,9000,7500,8500,9500,4500,8200,6300,4000,5000]
+    let groups: Vec<BarGroup> = []
+    for i in 0..4 {
+        let g = BarGroup { label: periods[i].clone(), alignment: .Center }
+        for j in 0..3 {
+            let v = values[i*3+j]
+            g.bars.push(Bar { label: labels[j].clone(), value: v, display: .Some("${v/1000}.${v%1000/100}M"),
+                style: fg(colors[j]), value_style: Style { fg: .Black, bg: colors[j] } })
+        }
+        groups.push(move g)
+    }
+    groups
+}
+priv fn example_bars(mut b: Buffer, grouped: bool) {
+    let area = body(mut b,if grouped { "BarChart Widget (Grouped)" } else { "BarChart Widget" })
+    let first = if grouped { Constraint.Fill(1) } else { Constraint.Length(28) }
+    let a = split(area,.Horizontal,[first,.Fill(1)],1)
+    let chart = BarChart { bar_width: 6 }
+    if grouped {
+        chart.groups = example_revenue()
+        chart.bar_gap = 0
+        chart.group_gap = 2
+    } else {
+        chart.groups.push(BarGroup { bars: [
+            Bar { label: "Red", value: 30, style: fg(.Red) },
+            Bar { label: "Blue", value: 20, style: fg(.Blue) },
+            Bar { label: "Green", value: 15, style: fg(.Green) },
+            Bar { label: "Yellow", value: 10, style: fg(.Yellow) }
+        ] })
+    }
+    chart.render(a[0],mut b)
+    chart.direction = .Horizontal
+    chart.bar_width = if grouped { 1 } else { 3 }
+    chart.render(a[1],mut b)
+}
+priv fn example_series(values: Vec<f64>) -> Vec<Point> {
+    let out: Vec<Point> = []
+    for i in 0..values.len() { out.push(point(i.to_f64(),values[i])) }
+    out
+}
+priv fn example_chart(mut b: Buffer) {
+    let a = body(mut b,"Chart Widget")
+    let up = Dataset { name: .Some(line("Stonks")), marker: .Braille, graph: .Line, style: fg(.Blue),
+        data: example_series([10.0,14.0,12.0,15.0,12.5,16.0,13.0,18.0,17.0,19.0,20.0]) }
+    let down = Dataset { name: .Some(line("Not stonks")), marker: .Braille, graph: .Area, style: fg(.Red),
+        data: example_series([10.0,8.0,8.5,6.0,7.0,5.0,5.5,4.0,3.5,1.5,2.5]) }
+    Chart {
+        datasets: [down,up]
+        x: Axis { max: 10.0, title: rich([span("Hustle",fg(.Blue))]), labels: [line("0%"),line("50%"),line("100%")] }
+        y: Axis { max: 20.0, title: rich([span("Profit",fg(.Blue))]), labels: [line("0"),line("10"),line("20")] }
+    }.render(a,mut b)
 }

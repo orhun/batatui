@@ -167,23 +167,6 @@ pub fn Chart.render(c: Chart, area: Rect, mut b: Buffer) {
     }
     c.render_legend(g,mut b,xt,yt,original)
 }
-priv fn series(values: Vec<f64>) -> Vec<Point> {
-    let out: Vec<Point> = []
-    for i in 0..values.len() { out.push(point(i.to_f64(),values[i])) }
-    out
-}
-priv fn example_chart(mut b: Buffer) {
-    let a = body(mut b,"Chart Widget")
-    let up = Dataset { name: .Some(line("Stonks")), marker: .Braille, graph: .Line, style: fg(.Blue),
-        data: series([10.0,14.0,12.0,15.0,12.5,16.0,13.0,18.0,17.0,19.0,20.0]) }
-    let down = Dataset { name: .Some(line("Not stonks")), marker: .Braille, graph: .Area, style: fg(.Red),
-        data: series([10.0,8.0,8.5,6.0,7.0,5.0,5.5,4.0,3.5,1.5,2.5]) }
-    Chart {
-        datasets: [down,up]
-        x: Axis { max: 10.0, title: rich([span("Hustle",fg(.Blue))]), labels: [line("0%"),line("50%"),line("100%")] }
-        y: Axis { max: 20.0, title: rich([span("Profit",fg(.Blue))]), labels: [line("0"),line("10"),line("20")] }
-    }.render(a,mut b)
-}
 test "chart supports a bar dataset with axes hidden" {
     let a = rect(0,0,3,3)
     let b = Buffer.new(a)

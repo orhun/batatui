@@ -1,4 +1,4 @@
-# From the repository root, run blood build && vhs examples/vhs/volatility-surface.tape
+# From the repository root, run blood build batatui.main -o batatui && vhs examples/vhs/volatility-surface.tape
 Output "examples/volatility-surface.gif"
 Set Shell "bash"
 Set Theme {"background":"#14090e","foreground":"#ffeee2","cursor":"#ff6375"}

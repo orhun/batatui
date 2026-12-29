@@ -55,20 +55,6 @@ pub fn Monthly.render(m: Monthly, area: Rect, mut b: Buffer) {
         l.render(a.row(i),mut b)
     }
 }
-priv fn example_calendar(mut b: Buffer, today: std.time.Date) {
-    let a = body(mut b,"Calendar Widget")
-    let cols = split(a,.Horizontal,[.Percentage(50),.Percentage(50)],1)
-    let store = CalendarEventStore {}
-    store.add(today,Style { fg: .Red, add: BOLD })
-    let left = Block { borders: 0, padding: Padding { top: 2 } }.inner(cols[0])
-    Monthly { date: today, events: store.clone(), month_header: .Some(mods(BOLD)),
-        weekdays: .Some(mods(ITALIC)) }.render(left,mut b)
-    let date = std.time.date(2007,6,29) ?? today
-    store.add(date,Style { fg: .Blue, add: ITALIC })
-    Monthly { date, events: store, month_header: .Some(mods(BOLD)), surrounding: .Some(mods(DIM)),
-        weekdays: .Some(Style { fg: .Green, add: BOLD }), style: Style { add: BOLD, bg: .Rgb(50,50,50) }
-    }.render(cols[1],mut b)
-}
 test "leap month begins on Thursday and includes day 29" {
     let m = Monthly { date: std.time.date(2024,2,1)? }
     assert m.height() == 5

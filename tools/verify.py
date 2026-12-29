@@ -67,7 +67,7 @@ def verify():
         build(Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path.home() / "ratatui")
     run("blood", "check")
     run("blood", "test", "--engine", "native")
-    run("blood", "build")
+    run("blood", "build", "batatui.main", "-o", "batatui")
     run("sh", "tools/consumer_test.sh")
     python("terminal_test.py")
     python("apps_test.py")

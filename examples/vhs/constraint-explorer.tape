@@ -1,4 +1,4 @@
-# From the repository root, run blood build && vhs examples/vhs/constraint-explorer.tape
+# From the repository root, run blood build batatui.main -o batatui && vhs examples/vhs/constraint-explorer.tape
 Output "examples/constraint-explorer.gif"
 Set Shell "bash"
 Set Theme {"background":"#14090e","foreground":"#ffeee2","cursor":"#ff6375"}
