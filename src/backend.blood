@@ -14,6 +14,7 @@ pub fn Terminal.draw<B: Backend>(mut t: Terminal, mut sink: B, screen: Rect, ren
     let a = t.viewport.area(screen)
     let f = t.frame(a)
     render(mut f)
+    blank_cut_glyphs(mut f.buffer)
     sink.present(t.previous,f,t.viewport)
     t.previous = move f.buffer
     t.count += 1
@@ -118,4 +119,22 @@ test "fixed viewport draw, clear and scroll preserve cells outside" {
     sink.scroll(bounds,1)
     assert sink.screen.plain().starts_with("  a    \n")
     assert sink.scrollback.len() == 1
+}
+test "drawing blanks cut wide glyphs and keeps whole ones" {
+    let sink = TestBackend.new(14,1)
+    let t = Terminal {}
+    let bounds = sink.screen.area
+    t.draw(mut sink,bounds) { mut f =>
+        let _ = f.buffer.write(bounds,"한글字가",Style {})
+        f.buffer.cells[3].link = "https://example.com"
+        f.buffer.set(1,0,"|",Style {})
+        f.buffer.clear(bounds.column(2))
+        f.buffer.set(8,0,"한",Style {})
+        f.buffer.cells[9].skip = true
+        f.buffer.set(10,0,"a한",Style {})
+        for x in 11..13 { f.buffer.cells[x].hidden = true }
+        f.buffer.set(13,0,"👋",Style {})
+    }
+    assert sink.screen.plain() == " |  字가한 a한 \n"
+    assert sink.screen.cells[3].link.is_empty()
 }

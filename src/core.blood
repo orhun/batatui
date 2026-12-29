@@ -180,6 +180,27 @@ pub fn Buffer.write(mut b: Buffer, area: Rect, s: str, style: Style) -> u64 {
     }
     x-area.x
 }
+/// Blank the halves of wide glyphs whose other half was replaced.
+priv fn blank_cut_glyphs(mut b: Buffer) {
+    let i: u64 = 0
+    while i < b.cells.len() {
+        let end = i+1
+        let cut = b.cells[i].hidden
+        if !cut && b.cells[i].symbol.len() > 1 {
+            let (stop,w) = next_cluster(b.cells[i].symbol,0)
+            // A symbol with several clusters did not come from `write`. Leave it as it is.
+            let one = stop == b.cells[i].symbol.len()
+            let last = if one { i+w } else { b.cells.len() }
+            while end < last && end%b.area.w > 0 && (b.cells[end].hidden || b.cells[end].skip) { end += 1 }
+            cut = one && end < last
+        }
+        if cut {
+            b.cells[i] = Cell { style: b.cells[i].style, skip: b.cells[i].skip }
+            end = i+1
+        }
+        i = end
+    }
+}
 pub fn Buffer.diff(prev: Buffer, curr: Buffer) -> Vec<u64> {
     let changed: Vec<u64> = []
     for i in 0..curr.cells.len() {

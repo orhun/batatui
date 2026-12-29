@@ -70,6 +70,7 @@ pub fn Terminal.frame(t: Terminal, area: Rect) -> Frame {
 }
 pub fn Terminal.flush(mut t: Terminal, move f: Frame) -> str {
     let sink = AnsiBackend {}
+    blank_cut_glyphs(mut f.buffer)
     sink.present(t.previous,f,t.viewport)
     t.previous = move f.buffer
     t.count += 1
@@ -121,6 +122,18 @@ test "terminal emits a minimal second frame" {
     let _ = next.buffer.write(r,"👋 ho",fg(.Green))
     let delta = term.flush(move next)
     assert delta.contains("o") && !delta.contains("👋")
+}
+test "closing a popup repaints the wide glyphs under its edges" {
+    let term = Terminal {}
+    let r = rect(0,0,8,1)
+    let delta = ""
+    for popup in [false,true,false] {
+        let f = term.frame(r)
+        let _ = f.buffer.write(r,"가나다라",Style {})
+        if popup { let _ = f.buffer.write(rect(1,0,4,1),"[ab]",Style {}) }
+        delta = term.flush(move f)
+    }
+    assert delta.contains("가") && delta.contains("다") && !delta.contains("라")
 }
 test "inline cursor placement is relative to the saved screen position" {
     let t = Terminal { viewport: .Inline(3) }
