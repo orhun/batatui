@@ -1,5 +1,7 @@
 # batatui 🦇
 
+[![BloodPkg](https://bloodpkg.org/badge/orhun/batatui.svg)](https://bloodpkg.org/pkg/orhun/batatui/)
+
 A [Blood](https://github.com/anomalyco/blood) library for cooking up terminal user interfaces.
 
 > [!NOTE]
